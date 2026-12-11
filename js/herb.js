@@ -48,19 +48,10 @@ if (
 }
 
 
-//! ERROR HANDLING
-
-function showError(message) {
-    errorMessage.textContent = message;
-    errorMessage.hidden = false;
-
-    document.querySelector(".detail-card").hidden = true;
-}
-
-
 //! RENDER
 
 function renderHerb(herb) {
+
     herbName.textContent =
         herb.name;
 
@@ -74,18 +65,19 @@ function renderHerb(herb) {
         herb.warnings;
 
     herbImage.src =
-        herb.image;
+        sanitizeImageUrl(herb.image);
 
     herbImage.alt =
         herb.name;
 }
 
 function renderSymptoms(herb) {
+
     let html = "";
 
     herb.symptoms.forEach((symptom) => {
         html += `
-            <li>${symptom}</li>
+            <li>${escapeHTML(symptom)}</li>
         `;
     });
 
@@ -107,9 +99,18 @@ async function init() {
         console.error("Failed to initialize herb page:", error);
 
         if (error.status === 404) {
-            showError("A keresett gyógynövény nem található.");
+            showError(
+                errorMessage,
+                "A keresett gyógynövény nem található.",
+                herbContainer
+            );
+
         } else {
-            showError("Nem sikerült betölteni a gyógynövény adatait. Kérjük, próbáléd újra később.");
+            showError(
+                errorMessage,
+                "Nem sikerült betölteni a gyógynövény adatait. Kérjük, próbáléd újra később.",
+                herbContainer
+            );
         }
     }
 }

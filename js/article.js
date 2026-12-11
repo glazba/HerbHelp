@@ -64,7 +64,7 @@ function renderArticle(article) {
             .split(/\n\s*\n/)
             .map(
                 paragraph =>
-                    `<p>${paragraph}</p>`
+                    `<p>${escapeHTML(paragraph)}</p>`
             )
             .join("");
 }
@@ -91,7 +91,9 @@ async function init() {
         if (error.status === 404) {
 
             showError(
-                "A keresett cikk nem található."
+                errorMessage,
+                "A keresett cikk nem található.",
+                articleContainer
             );
 
         } else {
@@ -99,7 +101,7 @@ async function init() {
             showError(
                 errorMessage,
                 "Nem sikerült betölteni a cikket. Kérjük, próbáld újra később.",
-                document.querySelector(".detail-card")
+                articleContainer
             );
         }
     }
